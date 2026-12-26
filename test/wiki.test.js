@@ -7,7 +7,7 @@ import { join } from "node:path";
 
 const root = new URL("../", import.meta.url).pathname;
 const W = join(root, "wiki");
-export const PAGES = ["Home", "Install", "Keys", "Sidebar", "Panels", "Agent-Context", "Development", "Clean-Room", "Herdr-Notes"];
+export const PAGES = ["Home", "Install", "Keys", "Agent-Context", "Development"];
 const read = (p) => readFileSync(join(W, `${p}.md`), "utf8");
 const zh = (p) => `${p}-zh-CN`;
 const fences = (md) => [...md.matchAll(/^```[^\n]*\n([\s\S]*?)^```$/gm)].map((m) => m[1]);
@@ -65,17 +65,7 @@ test("_Sidebar.md: an open English section and a folded Chinese section that lin
   }
 });
 
-test("Install: copies, not links, and why", () => {
-  const md = read("Install");
-  assert.match(md, /cp -R mods\/apollo-\* "\$H\/mods\/"/);
-  assert.doesNotMatch(md, /\bln -s\b/);
-  assert.match(md, /herdr-app check/);
-  assert.match(md, /layout\.switch/);
-  assert.match(section(md, "Copies, not links"), /symlink/);
-  assert.match(section(md, "Copies, not links"), /`svg\(\)`/);
-});
-
-test("Install: an App icon section: the script, --remove, rerun after a Herdr update, the codesign note", () => {
+test("Install: an App icon section: the script, --remove, rerun after an update, the codesign note", () => {
   const md = read("Install"), icon = section(md, "App icon");
   for (const c of ["scripts/set-app-icon.sh", "--remove", "--check", "--restart-dock", "Contents/", "codesign --verify --strict", "spctl"]) {
     assert.ok(icon.includes(`\`${c}\``), c);
@@ -84,35 +74,16 @@ test("Install: an App icon section: the script, --remove, rerun after a Herdr up
   assert.match(icon, /again/);
 });
 
-test("Keys: every override, cmd-9, the bindable commands and the unbound SonicTerm actions", () => {
+test("Keys: every override, the bindable commands and the unbound SonicTerm actions", () => {
   const md = read("Keys");
   const over = JSON.parse(readFileSync(join(root, "user/keys.overrides.json"), "utf8"));
   for (const k of Object.keys(over.global)) assert.ok(md.includes(`\`${k}\``), `keys table has ${k}`);
-  for (const c of ["apollo-tabs.last", "changes.next", "herdr-app do changes.next", "keys.json"]) assert.ok(md.includes(`\`${c}\``), c);
+  for (const c of ["changes.next", "changes.previous", "changes.find", "keys.json"]) assert.ok(md.includes(`\`${c}\``), c);
   const unbound = section(md, "Unbound SonicTerm actions");
   for (const a of ["broadcast", "pane resize", "copy mode", "fullscreen", "reload", "quick select"]) assert.match(unbound, new RegExp(a), a);
 });
 
-test("Sidebar: states, collapse at 184, width bounds, search, folds, the zoom caveat and glyph copies", () => {
-  const md = read("Sidebar");
-  for (const s of ["184", "256", "220", "480", "`SIZE_IS_ZOOMED`", "zoom 1", "`layout.resize`", "`branch.svg`", "`⌄`", "`›`", "Escape"]) {
-    assert.ok(md.includes(s), s);
-  }
-});
-
-test("Panels: Files, Changes (Apollo's own) and the + menu", () => {
-  const md = read("Panels");
-  for (const h of ["Panel buttons", "Changes", "The + menu"]) assert.ok(section(md, h.replace("+", "\\+")), h);
-  for (const s of ["`changes`", "0.2.0", "`changes.next`", "220 px", "pointer"]) assert.ok(md.includes(s), s);
-});
-
 test("Windows sections use Apollo's apollo-app command", () => {
-  for (const page of ["Install", "Install-zh-CN"]) {
-    const win = section(read(page), "Windows");
-    assert.ok(win.includes("apollo-app do layout.switch --name apollo"), `${page}: layout switch`);
-    assert.ok(win.includes("`apollo-app check`") && win.includes("`apollo-app.exe`"), `${page}: check loop and exe`);
-    assert.ok(!/^herdr-app /m.test(win), `${page}: no herdr-app command line on Windows`);
-  }
   for (const page of ["Agent-Context", "Agent-Context-zh-CN"]) {
     const win = section(read(page), "Windows");
     assert.ok(win.includes("`apollo-app`") && win.includes("`herdr-app`"), `${page}: apollo-app first, then herdr-app`);
@@ -126,33 +97,6 @@ test("Agent-Context: the hook script, both CLIs and when it is silent", () => {
   }
   assert.match(section(md, "When it is silent"), /nothing/);
   assert.match(md, /"SessionStart"/);
-});
-
-test("Development: tests, live safety, CI and release", () => {
-  const md = read("Development");
-  for (const h of ["Tests", "Live safety", "CI", "Release"]) assert.ok(section(md, h), h);
-  for (const s of ["npm test", "scripts/check.sh all", "scripts/in-clone.sh bash test/live.test.sh", "`live_begin rollback`", "`safe_rm`",
-    "`/private/tmp/apollo-test.*`", "`scripts/smoke.sh all`", "`ubuntu-latest`"]) assert.ok(md.includes(s), s);
-});
-
-test("Clean-Room: the allowlist, what is not allowed, the data/ hashes and the check", () => {
-  const md = read("Clean-Room");
-  for (const s of ["AGENTS.md", "herdr.d.ts", "gpui-kit.d.ts", "`herdr-app commands`", "`herdr-app --skill`", "`hc --skill`",
-    "`data/apollo-palette.json`", "`data/herdr-default-keys.json`", "`data/owner-settings.json`", "`layouts/.state/<name>.json`",
-    "`~/.config/herdr-app/mods/`", "`~/.config/herdr-app/layouts/`", "`scripts/check.sh cleanroom`",
-    "550f8c36cf4ef6ac99551541d1fe9554f77d563fa1e7c129a6a82583321d61ef", "0660aaf35e31a8f168619ff463189421aeba95e95f2ec6ad2bc8a368ff1af94e"]) {
-    assert.ok(md.includes(s), s);
-  }
-});
-
-test("Herdr-Notes: P1-P10 as general facts, with no paths or ids from a real machine", () => {
-  const md = read("Herdr-Notes");
-  for (let i = 1; i <= 10; i++) assert.match(md, new RegExp(`^\\| P${i} \\|`, "m"), `P${i}`);
-  for (const f of [read("Herdr-Notes"), read(zh("Herdr-Notes"))]) {
-    assert.doesNotMatch(f, /\/private\/tmp|apollo-test\.|apollo-live-|\b[tp]\d{2,}\b|\bt1[67]\b/);
-    assert.doesNotMatch(f, /\b(sp|tb|p)[0-9a-f]{32}\b/);
-    assert.doesNotMatch(f, /\b1674\b|\b3348\b|\b262\b/, "no owner window or sidebar sizes");
-  }
 });
 
 test("wiki pages have no images", () => {

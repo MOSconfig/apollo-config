@@ -1,5 +1,4 @@
-// Windows support: the window buttons apollo-tabs draws where the system draws none, the Windows
-// keymap (user/keys.windows.json) and the PowerShell hook (agent/herdr-context.ps1).
+// Windows support: the Windows keymap (user/keys.windows.json) and the PowerShell hook (agent/herdr-context.ps1).
 // Paths go through fileURLToPath, so this file also runs on Windows.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -9,104 +8,9 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { isDeepStrictEqual } from "node:util";
-import { loadMod } from "./helpers/host.js";
-import { tabSpace, tabPanes } from "./fixtures/tabs.js";
-import { windowButtons, WIN_BUTTON_W, plusAnchor } from "../mods/apollo-tabs/lib.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const json = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
-const runs = (m) => m.rec.calls.filter((c) => c.fn === "run").map(({ name, args }) => ({ name, args }));
-const tabsData = (win) => ({ spaces: [tabSpace(3)], panes: tabPanes(), focused: { space: "s1", tab: "b1", pane: "p1", cwd: "/r" }, window: win });
-const WINDOWS = { platform: "windows", titlebar: "none", buttons: true, maximized: false, fullscreen: false, active: true };
-const MACOS = { platform: "macos", titlebar: "none", buttons: false, maximized: false, fullscreen: false, active: true };
-// Every svg(...) path in a rendered tree (the host records elements as {kind, args, children, calls}).
-function svgPaths(node, out = []) {
-  const el = node?.__el;
-  if (!el) return out;
-  if (el.kind === "svg") out.push(el.args[0]);
-  for (const ch of el.children) svgPaths(ch, out);
-  for (const call of el.calls) for (const a of call.args) if (a?.__el && !el.children.includes(a)) svgPaths(a, out);
-  return out;
-}
-
-// ---- window buttons ----
-
-test("windowButtons: none unless the system draws no buttons (macOS keeps its traffic lights)", () => {
-  for (const w of [null, undefined, {}, MACOS, { ...WINDOWS, buttons: "yes" }]) assert.deepEqual(windowButtons(w), [], JSON.stringify(w));
-  assert.deepEqual(windowButtons(WINDOWS).map((b) => [b.id, b.icon, b.command, b.danger]), [
-    ["minimize", "win-min", "window.minimize", false],
-    ["maximize", "win-max", "window.maximize", false],
-    ["close", "win-close", "window.close", true],
-  ]);
-  assert.equal(windowButtons({ ...WINDOWS, maximized: true })[1].icon, "win-restore");
-  assert.equal(WIN_BUTTON_W, 46);
-});
-
-test("tabs: on Windows the row ends with minimize, maximize and close; each runs only its command", async () => {
-  const m = await loadMod("mods/apollo-tabs", { data: tabsData(WINDOWS) });
-  for (const id of ["win-minimize", "win-maximize", "win-close"]) assert.ok(m.ids().includes(id), id);
-  for (const [id, name] of [["win-minimize", "window.minimize"], ["win-maximize", "window.maximize"], ["win-close", "window.close"]]) {
-    const before = m.ctx.stopped;
-    m.press(id);
-    m.click(id);
-    assert.equal(m.ctx.stopped, before + 2, `${id}: the press and the click stop, so the drag row never takes them`);
-    assert.deepEqual(runs(m).at(-1), { name, args: undefined });
-  }
-  assert.equal(runs(m).length, 3);
-});
-
-test("tabs: maximized shows the restore glyph; every glyph is the mod's own svg", async () => {
-  const svgs = (m) => svgPaths(m.tree()).join(" ");
-  const m = await loadMod("mods/apollo-tabs", { data: tabsData({ ...WINDOWS, maximized: true }) });
-  assert.match(svgs(m), /mods\/apollo-tabs\/win-restore\.svg/);
-  assert.doesNotMatch(svgs(m), /win-max\.svg/);
-  const n = await loadMod("mods/apollo-tabs", { data: tabsData(WINDOWS) });
-  for (const g of ["win-min", "win-max", "win-close"]) assert.match(svgs(n), new RegExp(`mods/apollo-tabs/${g}\\.svg`));
-});
-
-test("tabs: macOS and an unknown window draw no window buttons", async () => {
-  for (const win of [MACOS, undefined]) {
-    const m = await loadMod("mods/apollo-tabs", { data: tabsData(win) });
-    assert.ok(!m.ids().some((id) => id.startsWith("win-")), JSON.stringify(win));
-  }
-});
-
-test("plusAnchor: the window buttons push ⊕ left by their width; without them nothing moves", () => {
-  const APOLLO = json("layouts/apollo.json");
-  // Root right padding 8 gives way to the buttons group (3 × 46) and the 4 px gap before it.
-  assert.deepEqual(plusAnchor({ layout: APOLLO, rootW: 1400, panelsW: 270 }), { x: 1381 - 220, y: 45 });
-  assert.deepEqual(plusAnchor({ layout: APOLLO, rootW: 1400, panelsW: 270, buttonsW: 0 }), { x: 1381 - 220, y: 45 });
-  assert.deepEqual(plusAnchor({ layout: APOLLO, rootW: 1400, panelsW: 270, buttonsW: 138 }), { x: 1381 + 8 - 138 - 4 - 220, y: 45 });
-});
-
-test("tabs: on Windows the + popup opens at plusAnchor for the rendered row (root gap 4, no other padding)", async () => {
-  const APOLLO = json("layouts/apollo.json");
-  const m = await loadMod("mods/apollo-tabs", { data: { ...tabsData(WINDOWS), layout: APOLLO } });
-  m.resize("root", { width: 1400, height: 40 });
-  m.resize("panels", { width: 270, height: 28 });
-  m.click("plus");
-  const opened = m.rec.calls.filter((c) => c.fn === "openOverlay").map((c) => c.args).at(-1);
-  // ⊕ right edge: card left 263 + 1400 - buttons 138 - gap 4 - panels 270 - gap 4.
-  assert.deepEqual(opened.at, { x: 263 + 1400 - 138 - 4 - 270 - 4 - 220, y: 45 });
-  assert.deepEqual(opened.at, plusAnchor({ layout: APOLLO, rootW: 1400, panelsW: 270, buttonsW: 3 * WIN_BUTTON_W }));
-  // plusAnchor assumes exactly that spacing: the root's 4 px gap, no right padding, no padding on the group.
-  const named = (id) => { const out = []; (function go(n) { const el = n?.__el; if (!el) return; if (el.id === id) out.push(el);
-    for (const c of el.children) go(c); for (const call of el.calls) for (const a of call.args) if (a?.__el) go(a); })(m.tree()); return out[0]; };
-  const padding = (el) => el.calls.filter((c) => /^(p|px|pr|pl|pt|pb|py)$/.test(c.name)).map((c) => `${c.name}(${c.args[0]})`);
-  assert.deepEqual(named("root").calls.filter((c) => c.name === "gap").map((c) => c.args[0]), [4]);
-  assert.deepEqual(padding(named("root")), ["pl(8)"]);
-  assert.deepEqual(padding(named("window-buttons")), []);
-});
-
-test("window glyphs: 24-grid, stroke only, no image or link", () => {
-  for (const g of ["win-min", "win-max", "win-restore", "win-close"]) {
-    const s = readFileSync(join(root, "mods/apollo-tabs", `${g}.svg`), "utf8");
-    assert.match(s, /<svg\b[^>]*viewBox="0 0 24 24"/, g);
-    assert.match(s, /fill="none"/, g);
-    assert.match(s, /stroke="currentColor"/, g);
-    assert.doesNotMatch(s, /<image|href=/, g);
-  }
-});
 
 // ---- Windows keymap ----
 

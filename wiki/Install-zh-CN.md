@@ -2,28 +2,20 @@
 
 [English](Install)
 
-## 复制文件
+## 布局和主题
 
-把布局、主题和 mod 复制到你的 Herdr 主目录。然后逐个检查 mod，再切换到 Apollo。
+Apollo 0.2.1 或更新版本自带两者。选择一次即可：
 
 ```sh
-H=~/.config/herdr-app
-cp layouts/apollo.json layouts/apollo.svg "$H/layouts/"
-cp themes/apollo.json "$H/themes/"
-cp -R mods/apollo-* "$H/mods/"
-for m in "$H"/mods/apollo-*; do herdr-app check "$m"; done
-herdr-app do layout.switch '{"name":"apollo"}'
+herdr-app do layout.switch '{"name":"main"}'
+herdr-app do app.theme '{"name":"apollo"}'
 ```
 
-如果你的主目录里已经有同名的文件，先给新文件改名。你自己的布局保持不变。删除这些文件即可移除 Apollo。
-
-## 用复制，不用链接
-
-Herdr 不会通过符号链接的 mod 文件夹加载 `svg()` 图标。mod 的代码能加载，但图标是空白的。所以请复制 `mods/apollo-*`，不要用符号链接。更新后要重新复制。
+`themes/apollo.json` 是同一个主题的文件，供读取配色的程序使用。你不需要复制它。
 
 ## 快捷键和设置
 
-`user/keys.json` 是一个完整的快捷键文件：Herdr 0.1.14 的默认值，加上[快捷键](Keys-zh-CN)里的改动。只有你想全部使用时，才用它覆盖你的 `keys.json`。`user/settings.json` 是作者自己的设置，你不需要它。
+`user/keys.json` 是一个完整的快捷键文件：Herdr 0.1.14 的默认值，加上[快捷键](Keys-zh-CN)里的改动。只有你想全部使用时，才用它覆盖 `~/.config/herdr-app/keys.json`。`user/settings.json` 是作者自己的设置，你不需要它。
 
 ## 应用图标
 
@@ -41,19 +33,12 @@ Herdr 更新会替换整个应用并重置图标，所以每次更新后要再�
 
 ## Windows
 
-在 Windows 上，Herdr 主目录是你的用户文件夹里的 `~/.config/herdr-app`。在 PowerShell 里复制同样的文件。Windows 快捷键文件复制为 `keys.json`：
+设置主目录是你的用户文件夹里的 `~/.config/herdr-app`。在 PowerShell 里复制 Windows 快捷键文件：
 
 ```powershell
-$H = "$HOME\.config\herdr-app"
-Copy-Item layouts\apollo.json, layouts\apollo.svg "$H\layouts\"
-Copy-Item themes\apollo.json "$H\themes\"
-Copy-Item -Recurse -Force mods\apollo-* "$H\mods\"
-Copy-Item user\keys.windows.json "$H\keys.json"
-apollo-app do layout.switch --name apollo
+Copy-Item user\keys.windows.json "$HOME\.config\herdr-app\keys.json"
+apollo-app do layout.switch --name main
+apollo-app do app.theme --name apollo
 ```
 
-在 Windows 上命令是 `apollo-app`：Apollo 的 Windows 压缩包只带 `apollo-app.exe`。它是窗口程序：PowerShell 不会等它结束，也不显示它的输出。请在 Git Bash 里运行上面的检查循环，把 `herdr-app check` 换成 `apollo-app check`。
-
-Apollo 隐藏了系统标题栏，这时 Herdr 在 Windows 上不画窗口按钮。所以只要 `window().buttons` 为真（Windows 和 Linux），`apollo-tabs` 就在标签栏右端画出最小化、最大化和关闭按钮。窗口最大化时，最大化按钮显示还原图标。macOS 保留红绿灯按钮，不多画任何东西。
-
-当 Herdr 的终端以管理员身份运行时，这台电脑上的每个标签页前面都会出现一个红色盾牌。`apollo-tabs` 通过 `hc exec whoami /groups` 询问启动这些终端的 herdr-core，并查找高完整性级别的 SID `S-1-16-12288`。它每 30 秒再问一次，所以 core 重启后标记也会跟着变化。远程空间的标签页从不显示它，macOS 和 Linux 也从不询问。
+在 Windows 上命令是 `apollo-app`。

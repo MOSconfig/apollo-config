@@ -44,22 +44,20 @@ const EXPECTED = {
       "cmd-home": scroll({ to: "top" }),
       "cmd-end": scroll({ to: "bottom" }),
       "cmd-shift-=": "app.zoom_in",
-      "cmd-9": "apollo-tabs.last",
       // F2 renames the pane (Apollo #39); the tab moves to Alt+F2.
       f2: "pane.rename",
       "alt-f2": "tab.rename",
     },
     terminal: { "cmd-left": "tab.prev", "cmd-right": "tab.next" },
-    // In the Apollo layout, new tabs and spaces go through apollo-tabs, which names them.
-    "layout:apollo": { "cmd-t": "apollo-tabs.terminal", "cmd-shift-t": "apollo-tabs.terminal", "cmd-n": "apollo-tabs.space" },
   },
   removed: { global: ["cmd-["] },
 };
 
-test("outside the Apollo layout, the global new-tab and new-space keys stay Herdr's", () => {
+test("the new-tab and new-space keys stay the app's own, and no key names a mod of a layout", () => {
   const keys = read("user/keys.json");
   assert.equal(keys.global["cmd-t"], "tab.new");
   assert.equal(keys.global["cmd-n"], "space.new");
+  for (const file of ["user/keys.json", "user/keys.windows.json"]) assert.doesNotMatch(readFileSync(`${root}${file}`, "utf8"), /apollo-|"layout:/, file);
 });
 
 test("diffKeys reports changed, added and removed keys per section", () => {

@@ -14,7 +14,7 @@
     "cmd-6": "tab.select:6",
     "cmd-7": "tab.select:7",
     "cmd-8": "tab.select:8",
-    "cmd-9": "apollo-tabs.last",
+    "cmd-9": "tab.select:9",
     "cmd-=": "app.zoom_in",
     "cmd-]": "agent.next",
     "cmd-alt-[": "space.prev",
@@ -102,11 +102,6 @@
     "ctrl-tab": "tab.next",
     "f2": "pane.rename",
     "shift-f2": "space.rename"
-  },
-  "layout:apollo": {
-    "cmd-n": "apollo-tabs.space",
-    "cmd-shift-t": "apollo-tabs.terminal",
-    "cmd-t": "apollo-tabs.terminal"
   },
   "terminal": {
     "alt-backspace": "send:\u0017",
