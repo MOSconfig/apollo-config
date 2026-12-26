@@ -23,7 +23,7 @@ Every other Herdr default stays. `cmd-n` stays "new space": Herdr has no new-win
 
 ## Unbound SonicTerm actions
 
-Herdr has no command for these, so they have no key: broadcast, pane resize, copy mode, fullscreen, reload and quick select.
+These have no key here. `pane.resize` is a command you can bind; the rest have no command: broadcast, copy mode, fullscreen, reload and quick select.
 
 ## Commands you can bind
 

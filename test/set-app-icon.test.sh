@@ -84,11 +84,11 @@ rm -f "$G/$ICON"
 xattr -wx com.apple.FinderInfo "0000000000000000040000000000000000000000000000000000000000000000" "$G"
 run SA --check --app "$G"; check "--check: the flag without Icon\\r is not a custom icon" is_rc 1
 
-# ---- the default app: ~/Applications/Herdr.app first (read-only --check) ----
-H="$T/home"; fake "$H/Applications/Herdr.app"
+# ---- the default app: ~/Applications/Apollo.app first (read-only --check) ----
+H="$T/home"; fake "$H/Applications/Herdr.app"; fake "$H/Applications/Apollo.app"
 run env HOME="$H" PATH="$T/bin:$PATH" bash "$SCRIPT" --check
-check "the default app is ~/Applications/Herdr.app" grep -qxF "app: $H/Applications/Herdr.app" "$T/out"
-check "  ...and --check only reads it" no_icon "$H/Applications/Herdr.app"
+check "the default app is ~/Applications/Apollo.app" grep -qxF "app: $H/Applications/Apollo.app" "$T/out"
+check "  ...and --check only reads it" no_icon "$H/Applications/Apollo.app"
 
 # ---- a copy of the installed Herdr.app (never the app itself) ----
 REAL=""

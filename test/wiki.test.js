@@ -80,7 +80,7 @@ test("Keys: every override, the bindable commands and the unbound SonicTerm acti
   for (const k of Object.keys(over.global)) assert.ok(md.includes(`\`${k}\``), `keys table has ${k}`);
   for (const c of ["changes.next", "changes.previous", "changes.find", "keys.json"]) assert.ok(md.includes(`\`${c}\``), c);
   const unbound = section(md, "Unbound SonicTerm actions");
-  for (const a of ["broadcast", "pane resize", "copy mode", "fullscreen", "reload", "quick select"]) assert.match(unbound, new RegExp(a), a);
+  for (const a of ["broadcast", "pane.resize", "copy mode", "fullscreen", "reload", "quick select"]) assert.match(unbound, new RegExp(a), a);
 });
 
 test("Windows sections use Apollo's apollo-app command", () => {

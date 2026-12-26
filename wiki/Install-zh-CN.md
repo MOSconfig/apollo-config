@@ -19,15 +19,15 @@ herdr-app do app.theme '{"name":"apollo"}'
 
 ## 应用图标
 
-`scripts/set-app-icon.sh` 把 Herdr 在程序坞和访达里的图标换成 Apollo 标志（`assets/logo/apollo.icns`）。它只给应用设置访达自定义图标，从不改动 `Contents/` 里的任何东西。它使用 `~/Applications/Herdr.app`，没有时使用 `/Applications/Herdr.app`；用 `--app PATH` 可以指定别的位置。
+`scripts/set-app-icon.sh` 把 Apollo 在程序坞和访达里的图标换成 Apollo 标志（`assets/logo/apollo.icns`）。它只给应用设置访达自定义图标，从不改动 `Contents/` 里的任何东西。它使用 `~/Applications` 或 `/Applications` 里的 `Apollo.app`，没有时使用 `Herdr.app`；用 `--app PATH` 可以指定别的位置。
 
 ```sh
 scripts/set-app-icon.sh --restart-dock
 ```
 
-`--restart-dock` 会重启程序坞，让新图标立刻显示。`--check` 只有在设置了自定义图标时才以 0 退出。`--remove` 会恢复 Herdr 自己的图标。
+`--restart-dock` 会重启程序坞，让新图标立刻显示。`--check` 只有在设置了自定义图标时才以 0 退出。`--remove` 会恢复应用自己的图标。
 
-Herdr 更新会替换整个应用并重置图标，所以每次更新后要再运行一次。
+更新会替换整个应用并重置图标，所以每次更新后要再运行一次。
 
 之后 `codesign --verify --strict` 会报告 "Finder information" 残留。这是正常的：`spctl`（Gatekeeper）仍然接受这个经过公证的应用。
 

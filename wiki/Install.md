@@ -19,15 +19,15 @@ herdr-app do app.theme '{"name":"apollo"}'
 
 ## App icon
 
-`scripts/set-app-icon.sh` sets Herdr's Dock and Finder icon to the Apollo logo (`assets/logo/apollo.icns`). It sets a Finder custom icon on the app and never touches anything inside `Contents/`. It uses `~/Applications/Herdr.app`, else `/Applications/Herdr.app`; `--app PATH` picks another.
+`scripts/set-app-icon.sh` sets Apollo's Dock and Finder icon to the Apollo logo (`assets/logo/apollo.icns`). It sets a Finder custom icon on the app and never touches anything inside `Contents/`. It uses `Apollo.app`, else `Herdr.app`, in `~/Applications` or `/Applications`; `--app PATH` picks another.
 
 ```sh
 scripts/set-app-icon.sh --restart-dock
 ```
 
-`--restart-dock` restarts the Dock so the icon shows now. `--check` exits 0 only if the custom icon is set. `--remove` puts Herdr's own icon back.
+`--restart-dock` restarts the Dock so the icon shows now. `--check` exits 0 only if the custom icon is set. `--remove` puts the app's own icon back.
 
-A Herdr update replaces the app and resets the icon, so run it again after each update.
+An update replaces the app and resets the icon, so run it again after each update.
 
 `codesign --verify --strict` then reports "Finder information" detritus. That is expected: `spctl` (Gatekeeper) still accepts the notarized app.
 
