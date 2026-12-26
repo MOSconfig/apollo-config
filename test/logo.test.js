@@ -1,19 +1,18 @@
-// The logo assets match their source: assets/logo/apollo.svg is pinned; mods/apollo-chrome/logo.png and
-// assets/logo/apollo.icns must equal a fresh rsvg-convert render of it. Pixels are compared with a small
+// The icon matches its source: assets/logo/apollo.svg is pinned, and assets/logo/apollo.icns must equal a
+// fresh rsvg-convert render of it. Pixels are compared with a small
 // tolerance (librsvg versions differ across platforms); on macOS, scripts/gen-logo.sh must also regenerate
-// both files byte for byte.
+// it byte for byte.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { decodePng } from "../scripts/measure.js";
+import { decodePng } from "./helpers/png.js";
 import { tempDir } from "./helpers/fixtures.js";
 
 const root = new URL("../", import.meta.url).pathname;
 const SVG = join(root, "assets/logo/apollo.svg");
-const PNG = join(root, "mods/apollo-chrome/logo.png");
 const ICNS = join(root, "assets/logo/apollo.icns");
 const SVG_SHA = "02b9c2044cb89a461cbde02136629427516c7a993dd3673558b1996d06c530eb";
 // icns image chunks → the iconset member (and so the render size) each one holds.
@@ -75,16 +74,6 @@ test("rsvg-convert is installed (the drift checks need it)", () => {
   assert.ok(has("rsvg-convert"), "install librsvg (macOS: brew install librsvg; Ubuntu: apt install librsvg2-bin)");
 });
 
-test("logo.png is a 64 px render of the SVG", () => {
-  const t = tempDir();
-  try {
-    const img = decodePng(readFileSync(PNG));
-    assert.deepEqual([img.width, img.height], [64, 64]);
-    const c = close(rgba(img), render(t.dir, 64));
-    assert.ok(c.ok, `logo.png drifted from the SVG: ${c.why}`);
-  } finally { t.cleanup(); }
-});
-
 test("apollo.icns holds every size from 16 to 1024 px, each a render of the SVG", () => {
   const t = tempDir();
   try {
@@ -110,14 +99,13 @@ test("the comparison catches a changed logo", () => {
   } finally { t.cleanup(); }
 });
 
-test("scripts/gen-logo.sh exists and, on macOS, regenerates logo.png and apollo.icns byte for byte", { skip: !has("iconutil") && "iconutil is macOS-only" }, () => {
+test("scripts/gen-logo.sh exists and, on macOS, regenerates apollo.icns byte for byte", { skip: !has("iconutil") && "iconutil is macOS-only" }, () => {
   const script = join(root, "scripts/gen-logo.sh");
   assert.ok(existsSync(script) && (statSync(script).mode & 0o111), "scripts/gen-logo.sh is executable");
   const t = tempDir();
   try {
     const r = spawnSync("bash", [script, "--out", t.dir], { encoding: "utf8" });
     assert.equal(r.status, 0, r.stderr);
-    assert.ok(readFileSync(join(t.dir, "logo.png")).equals(readFileSync(PNG)), "logo.png is not a fresh render");
     assert.ok(readFileSync(join(t.dir, "apollo.icns")).equals(readFileSync(ICNS)), "apollo.icns is not a fresh build");
   } finally { t.cleanup(); }
 });

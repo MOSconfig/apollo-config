@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Sets Herdr's Dock and Finder icon to the Apollo logo (assets/logo/apollo.icns) as a Finder custom icon.
+# Sets Apollo's Dock and Finder icon to the Apollo logo (assets/logo/apollo.icns) as a Finder custom icon.
 #   scripts/set-app-icon.sh [--app PATH] [--remove] [--check] [--restart-dock]
-#     --app PATH      the app bundle (default: ~/Applications/Herdr.app, else /Applications/Herdr.app)
-#     --remove        remove the custom icon (back to Herdr's own)
+#     --app PATH      the app bundle (default: Apollo.app, else Herdr.app, in ~/Applications or /Applications)
+#     --remove        remove the custom icon (back to the app's own)
 #     --check         exit 0 only if the app has a custom icon (Icon\r in the bundle root and the Finder
 #                     custom-icon flag set); changes nothing
 #     --restart-dock  run `killall Dock` afterwards so the Dock shows the change now
 # It uses NSWorkspace setIcon:forFile:options: (JXA, no compile step). It writes only the bundle root's
-# Icon\r file and Finder info; it never touches anything inside Contents/. A Herdr update replaces the
+# Icon\r file and Finder info; it never touches anything inside Contents/. An update replaces the
 # bundle, so run it again after an update. macOS only.
 set -euo pipefail
 REPO=$(cd "$(dirname "$0")/.." && pwd -P)
@@ -26,10 +26,10 @@ while [ "$#" -gt 0 ]; do
 done
 [ "$(uname -s)" = Darwin ] || { echo "set-app-icon: macOS only" >&2; exit 1; }
 if [ -z "$app" ]; then
-  for c in "$HOME/Applications/Herdr.app" /Applications/Herdr.app; do
+  for c in "$HOME/Applications/Apollo.app" /Applications/Apollo.app "$HOME/Applications/Herdr.app" /Applications/Herdr.app; do
     if [ -d "$c" ]; then app=$c; break; fi
   done
-  [ -n "$app" ] || { echo "set-app-icon: no Herdr.app in ~/Applications or /Applications; use --app" >&2; exit 1; }
+  [ -n "$app" ] || { echo "set-app-icon: no Apollo.app or Herdr.app in ~/Applications or /Applications; use --app" >&2; exit 1; }
 fi
 case "$app" in *.app | *.app/) ;; *) echo "set-app-icon: $app is not an .app bundle" >&2; exit 1 ;; esac
 app=${app%/}

@@ -1,12 +1,11 @@
 # CLAUDE.md — herdr-config
 
-Apollo is an original MIT Herdr layout: mods, a theme and a keymap. Keep changes small and tested.
+Settings for the Apollo app: keymaps, the color theme as a file, an agent hook and an app icon. The layout and its mods are Apollo's own; don't add copies here. Keep changes small and tested.
 
 ## Read first
 
-- [`wiki/Home.md`](wiki/Home.md) — what Apollo is, and the page map.
-- [`wiki/Development.md`](wiki/Development.md) — tests, live-safety rules, CI and release.
-- [`wiki/Clean-Room.md`](wiki/Clean-Room.md) — the only allowed sources.
+- [`wiki/Home.md`](wiki/Home.md) — what is here, and the page map.
+- [`wiki/Development.md`](wiki/Development.md) — tests and CI.
 
 ## Documentation rule
 

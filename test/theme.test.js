@@ -1,10 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
-import { contrast } from "../mods/apollo-spaces/lib.js";
+import { readFileSync } from "node:fs";
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), "utf8"));
 const palette = read("data/apollo-palette.json").terminal;
+
+const luminance = (hex) => {
+  const n = parseInt(hex.slice(1), 16), channel = (v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  return 0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255);
+};
+// WCAG contrast ratio between two #rrggbb colors.
+const contrast = (a, b) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
 
 const PANEL = {
   chrome: "#141617", canvas: "#141617",
@@ -46,17 +55,6 @@ test("hover stands out from the popover and chrome it sits on (raised does not)"
   const c = read("themes/apollo.json").colors;
   for (const under of ["popover", "chrome"]) assert.ok(contrast(c.hover, c[under]) >= 1.2, `hover on ${under}: ${contrast(c.hover, c[under])}`);
   assert.ok(contrast(c.raised, c.popover) < 1.2, "raised is too close to popover to show a hover");
-});
-
-test("Apollo mods hover with col(\"hover\"), never col(\"raised\"), and each has a hover fallback", () => {
-  const dir = new URL("../mods/", import.meta.url);
-  const mods = readdirSync(dir).filter((d) => d.startsWith("apollo-"));
-  assert.ok(mods.length >= 7);
-  for (const m of mods) {
-    const src = readFileSync(new URL(`${m}/main.js`, dir), "utf8");
-    assert.doesNotMatch(src, /\.hover\(\((\w+)\) => \1\.bg\(col\("raised"\)\)/, `${m} hovers with raised`);
-    if (src.includes('col("hover")')) assert.match(src.slice(0, src.indexOf("const col")), /\bhover: "#32302f"/, `${m} FALLBACK has hover`);
-  }
 });
 
 test("every value is #rrggbb", () => {

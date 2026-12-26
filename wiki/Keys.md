@@ -6,9 +6,8 @@
 
 | Key | Action |
 |---|---|
-| `cmd-t`, `cmd-shift-t` | new tab, unnamed so its title follows the folder (`apollo-tabs.terminal`, Apollo layout only) |
-| `cmd-n` | new space, unnamed so it follows the folder (`apollo-tabs.space`, Apollo layout only) |
-| `cmd-w` | close pane (the last pane closes the tab) |
+| `cmd-shift-t` | new tab, like `cmd-t` |
+| `cmd-w` | close pane (the last pane closes the tab); in Changes, go back to the terminal |
 | `cmd-left` / `cmd-right` | previous / next tab (also in the terminal) |
 | `cmd-shift-z` | zoom pane |
 | `cmd-shift-h` / `cmd-shift-j` / `cmd-shift-k` / `cmd-shift-l` | go to the pane left / down / up / right |
@@ -18,20 +17,17 @@
 | `cmd-home` / `cmd-end` | scroll to top / bottom |
 | `cmd-shift-=` | zoom in |
 | `cmd-[` | unbound (copy mode in SonicTerm) |
-| `cmd-9` | last tab (`apollo-tabs.last`) |
 | `f2` | rename the pane (`pane.rename`); `alt-f2` renames the tab, `shift-f2` the space |
 
-Every other Herdr default stays. The `cmd-t`, `cmd-shift-t` and `cmd-n` keys above sit in a `layout:apollo` section, so they work this way only while the Apollo layout shows; in any other layout they are Herdr's own new tab and new space. `cmd-n` stays "new space": Herdr has no new-window command.
+Every other Herdr default stays. `cmd-n` stays "new space": Herdr has no new-window command.
 
 ## Unbound SonicTerm actions
 
-Herdr has no command for these, so they have no key: broadcast, pane resize, copy mode, fullscreen, reload and quick select.
+These have no key here. `pane.resize` is a command you can bind; the rest have no command: broadcast, copy mode, fullscreen, reload and quick select.
 
 ## Commands you can bind
 
-- `apollo-tabs.last` selects the last tab of the space. `cmd-9` runs it.
-- `apollo-tabs.terminal` makes an unnamed terminal tab and `apollo-tabs.space` an unnamed space, so both follow the folder (see [Sidebar](Sidebar)).
-- `changes.next` moves to the next file in the Changes panel, and `changes.previous` to the one before. Bind them in `keys.json`, for example `"cmd-alt-n": "changes.next"` in `global`, or run `herdr-app do changes.next`.
+While Changes is open, `changes.next` moves to the next file, `changes.previous` to the one before, and `changes.find` opens its search. Bind them in `keys.json`, for example `"cmd-alt-n": "changes.next"` in `global`.
 
 ## Windows
 
@@ -48,4 +44,4 @@ On Windows Herdr reads `cmd` as the Windows key, so `user/keys.json` doesn't fit
 | terminal `alt-backspace`, `alt-left`, `alt-right` | `ctrl-backspace`, `ctrl-left`, `ctrl-right` | Windows word keys |
 | `cmd-h`, `cmd-alt-h`, `cmd-q` | none | macOS only; Alt+F4 closes the window |
 
-It adds a few Windows keys: `alt-{`, `alt-}`, `alt-?` and `alt-shift-?` repeat their shifted spellings, and the terminal adds `ctrl-shift-c` and `ctrl-insert` (copy) and `ctrl-shift-f` (search). `alt-9` runs `apollo-tabs.last`, and `alt-t`, `alt-shift-t` and `alt-n` run `apollo-tabs.terminal` and `apollo-tabs.space` in the Apollo layout. A test checks that every key in `user/keys.json` has its Windows key or is dropped on purpose, so the two keymaps change together.
+It adds a few Windows keys: `alt-{`, `alt-}`, `alt-?` and `alt-shift-?` repeat their shifted spellings, and the terminal adds `ctrl-shift-c` and `ctrl-insert` (copy) and `ctrl-shift-f` (search). A test checks that every key in `user/keys.json` has its Windows key or is dropped on purpose, so the two keymaps change together.
