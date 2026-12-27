@@ -8,6 +8,7 @@
 |---|---|
 | `cmd-shift-t` | 新建标签页，与 `cmd-t` 相同 |
 | `cmd-w` | 关闭窗格（最后一个窗格会关闭标签页）；在 Changes 中则回到终端 |
+| `cmd-9` | 最后一个标签页，在 Apollo 的默认布局中有效（需要 Apollo 0.2.1 或更高版本） |
 | `cmd-left` / `cmd-right` | 上一个 / 下一个标签页（终端里也一样） |
 | `cmd-shift-z` | 放大窗格 |
 | `cmd-shift-h` / `cmd-shift-j` / `cmd-shift-k` / `cmd-shift-l` | 转到左 / 下 / 上 / 右边的窗格 |

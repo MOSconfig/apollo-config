@@ -2,6 +2,7 @@
   "global": {
     "cmd-shift-t": "tab.new",
     "cmd-w": "pane.close",
+    "cmd-9": "sheet-tabs.last",
     "cmd-left": "tab.prev",
     "cmd-right": "tab.next",
     "cmd-shift-z": "pane.zoom",

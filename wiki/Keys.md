@@ -8,6 +8,7 @@
 |---|---|
 | `cmd-shift-t` | new tab, like `cmd-t` |
 | `cmd-w` | close pane (the last pane closes the tab); in Changes, go back to the terminal |
+| `cmd-9` | last tab, in Apollo's default layout (Apollo 0.2.1 or later) |
 | `cmd-left` / `cmd-right` | previous / next tab (also in the terminal) |
 | `cmd-shift-z` | zoom pane |
 | `cmd-shift-h` / `cmd-shift-j` / `cmd-shift-k` / `cmd-shift-l` | go to the pane left / down / up / right |
