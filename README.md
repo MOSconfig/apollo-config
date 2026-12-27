@@ -4,7 +4,7 @@
 
 **My settings for [Apollo](https://github.com/ForYouzi/apollo-app), the terminal app for coding agents.**
 
-[![CI](https://github.com/MOSconfig/herdr-config/actions/workflows/ci.yml/badge.svg)](https://github.com/MOSconfig/herdr-config/actions/workflows/ci.yml)
+[![CI](https://github.com/MOSconfig/apollo-config/actions/workflows/ci.yml/badge.svg)](https://github.com/MOSconfig/apollo-config/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [Documentation](wiki/Home.md) · [简体中文文档](wiki/Home-zh-CN.md)

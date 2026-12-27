@@ -30,7 +30,7 @@ While Changes is open, `changes.next` moves to the next file, `changes.previous`
 
 ## Windows
 
-On Windows Herdr reads `cmd` as the Windows key, so `user/keys.json` doesn't fit there. `user/keys.windows.json` is the Windows keymap. Like SonicTerm on Windows, it uses Alt where macOS uses Cmd: every `cmd-X` key becomes `alt-X` with the same action, except:
+On Windows Apollo reads `cmd` as the Windows key, so `user/keys.json` doesn't fit there. `user/keys.windows.json` is the Windows keymap. Like SonicTerm on Windows, it uses Alt where macOS uses Cmd: every `cmd-X` key becomes `alt-X` with the same action, except:
 
 | macOS | Windows | Why |
 |---|---|---|

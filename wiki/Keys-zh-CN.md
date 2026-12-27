@@ -30,7 +30,7 @@ Changes 打开时，`changes.next` 移到下一个文件，`changes.previous` �
 
 ## Windows
 
-在 Windows 上，Herdr 把 `cmd` 当作 Windows 键，所以 `user/keys.json` 在那里不合适。`user/keys.windows.json` 是 Windows 快捷键文件。和 Windows 上的 SonicTerm 一样，macOS 用 Cmd 的地方它用 Alt：每个 `cmd-X` 都变成动作相同的 `alt-X`，例外如下：
+在 Windows 上，Apollo 把 `cmd` 当作 Windows 键，所以 `user/keys.json` 在那里不合适。`user/keys.windows.json` 是 Windows 快捷键文件。和 Windows 上的 SonicTerm 一样，macOS 用 Cmd 的地方它用 Alt：每个 `cmd-X` 都变成动作相同的 `alt-X`，例外如下：
 
 | macOS | Windows | 原因 |
 |---|---|---|

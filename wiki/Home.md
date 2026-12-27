@@ -8,5 +8,5 @@ Settings for the [Apollo](https://github.com/ForYouzi/apollo-app) terminal app, 
 
 - [Install](Install): what to copy, and the app icon.
 - [Keys](Keys): the macOS and Windows keymaps.
-- [Agent Context](Agent-Context): tell an agent it runs in Herdr.
+- [Agent Context](Agent-Context): tell an agent it runs in Apollo.
 - [Development](Development): tests and CI.
