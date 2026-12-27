@@ -13,7 +13,7 @@
     "alt-6": "tab.select:6",
     "alt-7": "tab.select:7",
     "alt-8": "tab.select:8",
-    "alt-9": "tab.select:9",
+    "alt-9": "sheet-tabs.last",
     "alt-=": "app.zoom_in",
     "alt-?": "app.help",
     "alt-]": "agent.next",
@@ -101,6 +101,7 @@
     "shift-f2": "space.rename"
   },
   "terminal": {
+    "alt-a": "terminal.select_all",
     "alt-c": "terminal.copy",
     "alt-f": "terminal.search",
     "alt-left": "tab.prev",

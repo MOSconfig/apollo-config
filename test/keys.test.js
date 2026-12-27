@@ -29,6 +29,8 @@ const EXPECTED = {
     global: {
       "cmd-shift-t": "tab.new",
       "cmd-w": "pane.close",
+      // The last tab, as in a browser. The tab bar of Apollo's own layout answers it.
+      "cmd-9": "sheet-tabs.last",
       "cmd-left": "tab.prev",
       "cmd-right": "tab.next",
       "cmd-shift-z": "pane.zoom",
@@ -44,16 +46,13 @@ const EXPECTED = {
       "cmd-home": scroll({ to: "top" }),
       "cmd-end": scroll({ to: "bottom" }),
       "cmd-shift-=": "app.zoom_in",
-      // F2 renames the pane (Apollo #39); the tab moves to Alt+F2.
-      f2: "pane.rename",
-      "alt-f2": "tab.rename",
     },
     terminal: { "cmd-left": "tab.prev", "cmd-right": "tab.next" },
   },
   removed: { global: ["cmd-["] },
 };
 
-test("the new-tab and new-space keys stay the app's own, and no key names a mod of a layout", () => {
+test("the new-tab and new-space keys stay the app's own, and no key names a mod Apollo does not ship", () => {
   const keys = read("user/keys.json");
   assert.equal(keys.global["cmd-t"], "tab.new");
   assert.equal(keys.global["cmd-n"], "space.new");

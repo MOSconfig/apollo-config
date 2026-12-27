@@ -14,7 +14,7 @@
     "cmd-6": "tab.select:6",
     "cmd-7": "tab.select:7",
     "cmd-8": "tab.select:8",
-    "cmd-9": "tab.select:9",
+    "cmd-9": "sheet-tabs.last",
     "cmd-=": "app.zoom_in",
     "cmd-]": "agent.next",
     "cmd-alt-[": "space.prev",
@@ -51,6 +51,7 @@
       "command": "terminal.scroll"
     },
     "cmd-left": "tab.prev",
+    "cmd-m": "window.minimize",
     "cmd-n": "space.new",
     "cmd-p": "mod.open:picker",
     "cmd-pagedown": {
@@ -107,6 +108,7 @@
     "alt-backspace": "send:\u0017",
     "alt-left": "send:\u001bb",
     "alt-right": "send:\u001bf",
+    "cmd-a": "terminal.select_all",
     "cmd-backspace": "send:\u0015",
     "cmd-c": "terminal.copy",
     "cmd-f": "terminal.search",

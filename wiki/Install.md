@@ -15,7 +15,7 @@ herdr-app do app.theme '{"name":"apollo"}'
 
 ## Keys and settings
 
-`user/keys.json` is a full keys file: the Herdr 0.1.14 defaults plus the changes in [Keys](Keys). Copy it over `~/.config/herdr-app/keys.json` only if you want all of it. `user/settings.json` is the author's own settings; you don't need it.
+`user/keys.json` is a full keys file: the Apollo 0.2.1 defaults plus the changes in [Keys](Keys). Copy it over `~/.config/herdr-app/keys.json` only if you want all of it. `user/settings.json` is the author's own settings; you don't need it.
 
 ## App icon
 

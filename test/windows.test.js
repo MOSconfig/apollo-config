@@ -20,7 +20,7 @@ const EXCEPTIONS = {
   global: {
     "cmd-alt-[": "ctrl-shift-pageup", "cmd-alt-]": "ctrl-shift-pagedown", "cmd-alt-l": "ctrl-shift-l",
     "cmd-alt-left": null, "cmd-alt-right": null, "cmd-alt-up": null, "cmd-alt-down": null,
-    "cmd-alt-h": null, "cmd-h": null, "cmd-q": null,
+    "cmd-alt-h": null, "cmd-h": null, "cmd-q": null, "cmd-m": null,
     "cmd-alt-shift-left": "alt-shift-left", "cmd-alt-shift-right": "alt-shift-right",
     "cmd-alt-shift-up": "alt-shift-up", "cmd-alt-shift-down": "alt-shift-down",
   },
