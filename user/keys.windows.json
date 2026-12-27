@@ -17,6 +17,7 @@
     "alt-=": "app.zoom_in",
     "alt-?": "app.help",
     "alt-]": "agent.next",
+    "alt-[": "agent.prev",
     "alt-b": "layout.toggle:sidebar",
     "alt-d": "pane.split:right",
     "alt-down": {

@@ -17,9 +17,8 @@
 | `cmd-pageup` / `cmd-pagedown` | 向上 / 向下滚动一页 |
 | `cmd-home` / `cmd-end` | 滚动到顶部 / 底部 |
 | `cmd-shift-=` | 放大 |
-| `cmd-[` | 不绑定（在 SonicTerm 里是复制模式） |
 
-Apollo 0.2.1 的其他默认快捷键都保留：`cmd-a` 全选终端内容，`cmd-m` 最小化窗口，`f2` 重命名窗格，`alt-f2` 重命名标签页，`shift-f2` 重命名空间。`cmd-n` 仍然是"新建空间"：Apollo 没有新建窗口的命令。
+Apollo 0.2.1 的其他默认快捷键都保留：`cmd-[` / `cmd-]` 转到上一个 / 下一个智能体，`cmd-a` 全选终端内容，`cmd-m` 最小化窗口，`f2` 重命名窗格，`alt-f2` 重命名标签页，`shift-f2` 重命名空间。`cmd-n` 仍然是"新建空间"：Apollo 没有新建窗口的命令。
 
 ## 不绑定的 SonicTerm 动作
 

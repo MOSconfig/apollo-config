@@ -23,7 +23,7 @@ function diffKeys(defaults, keys) {
 
 const scroll = (args) => ({ command: "terminal.scroll", args });
 // A1 keys table. cmd-shift-l is rebound to pane.go:right (its default layout.switch moves to
-// cmd-alt-l), so it is a changed key, not a removed one; only cmd-[ is removed.
+// cmd-alt-l), so it is a changed key, not a removed one; none is removed.
 const EXPECTED = {
   set: {
     global: {
@@ -49,7 +49,7 @@ const EXPECTED = {
     },
     terminal: { "cmd-left": "tab.prev", "cmd-right": "tab.next" },
   },
-  removed: { global: ["cmd-["] },
+  removed: {},
 };
 
 test("the new-tab and new-space keys stay the app's own, and no key names a mod Apollo does not ship", () => {
@@ -72,12 +72,15 @@ test("user/keys.json differs from the Herdr defaults by exactly the A1 table", (
   assert.deepEqual(diffKeys(read("data/herdr-default-keys.json"), read("user/keys.json")), EXPECTED);
 });
 
-test("layout.switch moved from cmd-shift-l to cmd-alt-l; cmd-[ is unbound", () => {
+test("layout.switch moved from cmd-shift-l to cmd-alt-l; [ and ] go through the agents", () => {
   const keys = read("user/keys.json");
   assert.equal(read("data/herdr-default-keys.json").global["cmd-shift-l"], "layout.switch");
   assert.notEqual(keys.global["cmd-shift-l"], "layout.switch");
   assert.equal(keys.global["cmd-alt-l"], "layout.switch");
-  assert.equal("cmd-[" in keys.global, false);
+  for (const [file, mod] of [["user/keys.json", "cmd"], ["user/keys.windows.json", "alt"]]) {
+    assert.equal(read(file).global[`${mod}-[`], "agent.prev", file);
+    assert.equal(read(file).global[`${mod}-]`], "agent.next", file);
+  }
 });
 
 test("F2 renames the pane, Alt+F2 the tab, Shift+F2 the space (as Apollo ships)", () => {
