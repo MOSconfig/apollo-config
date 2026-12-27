@@ -17,8 +17,7 @@
     "cmd-pagedown": { "command": "terminal.scroll", "args": { "pages": 1 } },
     "cmd-home": { "command": "terminal.scroll", "args": { "to": "top" } },
     "cmd-end": { "command": "terminal.scroll", "args": { "to": "bottom" } },
-    "cmd-shift-=": "app.zoom_in",
-    "cmd-[": null
+    "cmd-shift-=": "app.zoom_in"
   },
   "terminal": {
     "cmd-left": "tab.prev",

@@ -17,9 +17,8 @@
 | `cmd-pageup` / `cmd-pagedown` | scroll one page up / down |
 | `cmd-home` / `cmd-end` | scroll to top / bottom |
 | `cmd-shift-=` | zoom in |
-| `cmd-[` | unbound (copy mode in SonicTerm) |
 
-Every other default of Apollo 0.2.1 stays: `cmd-a` selects the whole terminal, `cmd-m` minimizes the window, `f2` renames the pane, `alt-f2` the tab and `shift-f2` the space. `cmd-n` stays "new space": Apollo has no new-window command.
+Every other default of Apollo 0.2.1 stays: `cmd-[` / `cmd-]` go to the previous / next agent, `cmd-a` selects the whole terminal, `cmd-m` minimizes the window, `f2` renames the pane, `alt-f2` the tab and `shift-f2` the space. `cmd-n` stays "new space": Apollo has no new-window command.
 
 ## Unbound SonicTerm actions
 

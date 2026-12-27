@@ -16,6 +16,7 @@
     "cmd-8": "tab.select:8",
     "cmd-9": "sheet-tabs.last",
     "cmd-=": "app.zoom_in",
+    "cmd-[": "agent.prev",
     "cmd-]": "agent.next",
     "cmd-alt-[": "space.prev",
     "cmd-alt-]": "space.next",
