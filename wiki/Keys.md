@@ -2,7 +2,7 @@
 
 [简体中文](Keys-zh-CN)
 
-## Changes from the Herdr defaults
+## Changes from Apollo's defaults
 
 | Key | Action |
 |---|---|
@@ -18,9 +18,8 @@
 | `cmd-home` / `cmd-end` | scroll to top / bottom |
 | `cmd-shift-=` | zoom in |
 | `cmd-[` | unbound (copy mode in SonicTerm) |
-| `f2` | rename the pane (`pane.rename`); `alt-f2` renames the tab, `shift-f2` the space |
 
-Every other Herdr default stays. `cmd-n` stays "new space": Herdr has no new-window command.
+Every other default of Apollo 0.2.1 stays: `cmd-a` selects the whole terminal, `cmd-m` minimizes the window, `f2` renames the pane, `alt-f2` the tab and `shift-f2` the space. `cmd-n` stays "new space": Apollo has no new-window command.
 
 ## Unbound SonicTerm actions
 
@@ -43,6 +42,6 @@ On Windows Herdr reads `cmd` as the Windows key, so `user/keys.json` doesn't fit
 | `cmd-v` | `ctrl-shift-v`, `shift-insert` | Windows paste keys |
 | `cmd-backspace` | none | |
 | terminal `alt-backspace`, `alt-left`, `alt-right` | `ctrl-backspace`, `ctrl-left`, `ctrl-right` | Windows word keys |
-| `cmd-h`, `cmd-alt-h`, `cmd-q` | none | macOS only; Alt+F4 closes the window |
+| `cmd-h`, `cmd-alt-h`, `cmd-q`, `cmd-m` | none | macOS only; Alt+F4 closes the window, Win+Down minimizes it |
 
 It adds a few Windows keys: `alt-{`, `alt-}`, `alt-?` and `alt-shift-?` repeat their shifted spellings, and the terminal adds `ctrl-shift-c` and `ctrl-insert` (copy) and `ctrl-shift-f` (search). A test checks that every key in `user/keys.json` has its Windows key or is dropped on purpose, so the two keymaps change together.

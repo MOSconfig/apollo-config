@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Generates user/keys.json: the Herdr 0.1.14 defaults deep-merged with user/keys.overrides.json
+# Generates user/keys.json: the Apollo 0.2.1 defaults deep-merged with user/keys.overrides.json
 # (null removes a key). Prints to stdout; --write writes user/keys.json.
 set -euo pipefail
 cd "$(dirname "$0")/.."

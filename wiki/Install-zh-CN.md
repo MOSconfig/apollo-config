@@ -15,7 +15,7 @@ herdr-app do app.theme '{"name":"apollo"}'
 
 ## 快捷键和设置
 
-`user/keys.json` 是一个完整的快捷键文件：Herdr 0.1.14 的默认值，加上[快捷键](Keys-zh-CN)里的改动。只有你想全部使用时，才用它覆盖 `~/.config/herdr-app/keys.json`。`user/settings.json` 是作者自己的设置，你不需要它。
+`user/keys.json` 是一个完整的快捷键文件：Apollo 0.2.1 的默认值，加上[快捷键](Keys-zh-CN)里的改动。只有你想全部使用时，才用它覆盖 `~/.config/herdr-app/keys.json`。`user/settings.json` 是作者自己的设置，你不需要它。
 
 ## 应用图标
 

@@ -101,6 +101,7 @@
     "shift-f2": "space.rename"
   },
   "terminal": {
+    "alt-a": "terminal.select_all",
     "alt-c": "terminal.copy",
     "alt-f": "terminal.search",
     "alt-left": "tab.prev",

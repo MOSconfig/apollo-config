@@ -2,7 +2,7 @@
 
 [English](Keys)
 
-## 相对 Herdr 默认值的改动
+## 相对 Apollo 默认值的改动
 
 | 按键 | 动作 |
 |---|---|
@@ -18,9 +18,8 @@
 | `cmd-home` / `cmd-end` | 滚动到顶部 / 底部 |
 | `cmd-shift-=` | 放大 |
 | `cmd-[` | 不绑定（在 SonicTerm 里是复制模式） |
-| `f2` | 重命名窗格（`pane.rename`）；`alt-f2` 重命名标签页，`shift-f2` 重命名空间 |
 
-其他 Herdr 默认快捷键都保留。`cmd-n` 仍然是"新建空间"：Herdr 没有新建窗口的命令。
+Apollo 0.2.1 的其他默认快捷键都保留：`cmd-a` 全选终端内容，`cmd-m` 最小化窗口，`f2` 重命名窗格，`alt-f2` 重命名标签页，`shift-f2` 重命名空间。`cmd-n` 仍然是"新建空间"：Apollo 没有新建窗口的命令。
 
 ## 不绑定的 SonicTerm 动作
 
@@ -43,6 +42,6 @@ Changes 打开时，`changes.next` 移到下一个文件，`changes.previous` �
 | `cmd-v` | `ctrl-shift-v`、`shift-insert` | Windows 的粘贴键 |
 | `cmd-backspace` | 无 | |
 | 终端里的 `alt-backspace`、`alt-left`、`alt-right` | `ctrl-backspace`、`ctrl-left`、`ctrl-right` | Windows 的按词移动键 |
-| `cmd-h`、`cmd-alt-h`、`cmd-q` | 无 | 仅限 macOS；Alt+F4 关闭窗口 |
+| `cmd-h`、`cmd-alt-h`、`cmd-q`、`cmd-m` | 无 | 仅限 macOS；Alt+F4 关闭窗口，Win+Down 最小化窗口 |
 
 它还加了几个 Windows 按键：`alt-{`、`alt-}`、`alt-?` 和 `alt-shift-?` 是对应 Shift 写法的重复；终端里加了 `ctrl-shift-c` 和 `ctrl-insert`（复制）以及 `ctrl-shift-f`（搜索）。有一个测试检查 `user/keys.json` 里的每个按键都有对应的 Windows 按键，或者是有意去掉的，所以两个快捷键文件会一起改。

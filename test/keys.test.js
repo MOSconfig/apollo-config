@@ -46,9 +46,6 @@ const EXPECTED = {
       "cmd-home": scroll({ to: "top" }),
       "cmd-end": scroll({ to: "bottom" }),
       "cmd-shift-=": "app.zoom_in",
-      // F2 renames the pane (Apollo #39); the tab moves to Alt+F2.
-      f2: "pane.rename",
-      "alt-f2": "tab.rename",
     },
     terminal: { "cmd-left": "tab.prev", "cmd-right": "tab.next" },
   },
