@@ -1,4 +1,4 @@
-# Prints Herdr context for claude|copilot SessionStart hooks; silent outside Herdr.
+# Prints Apollo context for claude|copilot SessionStart hooks; silent outside Apollo.
 # PowerShell port of agent/herdr-context.sh for Windows: the same text, silent cases and
 # 9,000-byte JSON cap, cut on a whole UTF-8 character. The app command is apollo-app (Apollo's
 # Windows zip ships only apollo-app.exe), else herdr-app; the primer names the one found. It is a
@@ -30,7 +30,7 @@ try {
         exit 0
     }
 
-    $primer = 'This is a Herdr terminal. Your address is ' + $env:HC_TERMINAL_ID +
+    $primer = 'This is an Apollo terminal. Your address is ' + $env:HC_TERMINAL_ID +
         '. Run `' + $appCommand + ' --skill` before changing the window. Run `hc --skill` before starting or coordinating agents.'
     if ($env:HERDR_CONTEXT_PROBE) { $primer += ' Probe: ' + $env:HERDR_CONTEXT_PROBE }
 

@@ -34,7 +34,7 @@ jobs:
         run: scripts/check.sh json
       - name: npm test
         run: npm test
-      - name: Repo checks that don't need Herdr
+      - name: Repo checks that don't need the app
         run: scripts/check.sh theme settings user keys ctx gitignore files docs wiki privacy logo
       - name: safe-rm, in-clone and app-icon (macOS only; skips here) tests, in a temp clone
         run: |

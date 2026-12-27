@@ -8,5 +8,5 @@
 
 - [安装](Install-zh-CN)：需要复制什么，以及应用图标。
 - [快捷键](Keys-zh-CN)：macOS 和 Windows 快捷键表。
-- [Agent 上下文](Agent-Context-zh-CN)：告诉 agent 它运行在 Herdr 里。
+- [Agent 上下文](Agent-Context-zh-CN)：告诉 agent 它运行在 Apollo 里。
 - [开发](Development-zh-CN)：测试和 CI。

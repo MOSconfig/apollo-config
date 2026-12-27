@@ -1,5 +1,5 @@
 #!/bin/sh
-# Prints Herdr context for claude|copilot SessionStart hooks; silent outside Herdr.
+# Prints Apollo context for claude|copilot SessionStart hooks; silent outside Apollo.
 # POSIX sh + awk only. The whole JSON is capped at 9,000 bytes, cut on a whole UTF-8 character.
 cli="${1:-}"
 [ -n "${HC_TERMINAL_ID:-}" ] || exit 0
@@ -10,7 +10,7 @@ case "$cli" in
   copilot) pre='{"additionalContext":"'; post='"}' ;;
   *) exit 0 ;;
 esac
-primer="This is a Herdr terminal. Your address is $HC_TERMINAL_ID. Run \`herdr-app --skill\` before changing the window. Run \`hc --skill\` before starting or coordinating agents."
+primer="This is an Apollo terminal. Your address is $HC_TERMINAL_ID. Run \`herdr-app --skill\` before changing the window. Run \`hc --skill\` before starting or coordinating agents."
 [ -z "${HERDR_CONTEXT_PROBE:-}" ] || primer="$primer Probe: $HERDR_CONTEXT_PROBE"
 { printf '%s\n\n' "$primer"; herdr-app --skill 2>/dev/null; } |
 LC_ALL=C awk -v pre="$pre" -v post="$post" -v max=9000 '

@@ -1,4 +1,4 @@
-# CLAUDE.md — herdr-config
+# CLAUDE.md — apollo-config
 
 Settings for the Apollo app: keymaps, the color theme as a file, an agent hook and an app icon. The layout and its mods are Apollo's own; don't add copies here. Keep changes small and tested.
 
