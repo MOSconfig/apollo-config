@@ -12,8 +12,28 @@
   "layouts": {
     "main": {
       "pane_gaps": "4",
-      "sidebar_button": "rail"
+      "sidebar_button": "rail",
+      "helpers": "folded"
     }
   },
-  "font_weight": 400
+  "font_weight": 400,
+  "hidden_agents": [
+    "amp",
+    "antigravity",
+    "codex",
+    "crush",
+    "cursor",
+    "dsh-tui",
+    "gemini",
+    "goose",
+    "grok",
+    "hermes",
+    "kimi",
+    "kiro",
+    "omp",
+    "opencode",
+    "pi",
+    "pig",
+    "qoder"
+  ]
 }
