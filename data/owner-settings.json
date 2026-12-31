@@ -35,5 +35,7 @@
     "pi",
     "pig",
     "qoder"
-  ]
+  ],
+  "ui_text_big": 1,
+  "terminal_line_height": 1.1
 }
